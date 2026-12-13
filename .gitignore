@@ -1,1 +1,13 @@
 .env
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+backend.hcl
+*.secret.tfvars
+kubeconfig.yaml
+configs/
+override.tf
+*_override.tf
+.DS_Store

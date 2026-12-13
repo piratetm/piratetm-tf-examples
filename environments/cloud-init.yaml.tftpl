@@ -1,0 +1,11 @@
+#cloud-config
+# Shared by the environments: the application reads its settings from
+# /etc/app.env.
+write_files:
+  - path: /etc/app.env
+    permissions: "0600"
+    content: |
+      APP_ENV=${environment}
+      DATABASE_URL=${database_url}
+packages:
+  - nginx

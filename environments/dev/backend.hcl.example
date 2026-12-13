@@ -1,0 +1,18 @@
+# Copy to backend.hcl and fill in from the outputs of environments/bootstrap,
+# then: terraform init -backend-config=backend.hcl
+# The access key goes into AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY.
+bucket                      = "example-terraform-state"
+key                         = "dev/terraform.tfstate"
+region                      = "us-east-1" # any value: the storage does not check it
+use_path_style              = true
+skip_credentials_validation = true
+skip_region_validation      = true
+skip_requesting_account_id  = true
+skip_metadata_api_check     = true
+skip_s3_checksum            = true
+
+# Terraform 1.6+ / OpenTofu: the storage's endpoint.
+endpoints = { s3 = "https://s3.example.net" }
+
+# Terraform 1.10+ / OpenTofu 1.8+: locking without DynamoDB.
+use_lockfile = true

@@ -1,0 +1,27 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: piratetm/piratetm-tf-provider
+          path: provider
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: provider/go.mod
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - name: fmt and validate every example
+        run: PIRATETM_PROVIDER_DIR="$PWD/provider" ./scripts/validate.sh

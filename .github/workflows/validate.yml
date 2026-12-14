@@ -12,16 +12,21 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      # The examples and the provider are checked out side by side: a provider
+      # checkout inside the examples would be validated as one more example.
+      - uses: actions/checkout@v7
+        with:
+          path: examples
+      - uses: actions/checkout@v7
         with:
           repository: piratetm/piratetm-tf-provider
           path: provider
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: provider/go.mod
-      - uses: hashicorp/setup-terraform@v3
+          cache-dependency-path: provider/go.sum
+      - uses: hashicorp/setup-terraform@v4
         with:
           terraform_wrapper: false
       - name: fmt and validate every example
-        run: PIRATETM_PROVIDER_DIR="$PWD/provider" ./scripts/validate.sh
+        run: PIRATETM_PROVIDER_DIR="$GITHUB_WORKSPACE/provider" ./examples/scripts/validate.sh
